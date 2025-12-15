@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>de.cib</groupId>
+    <artifactId>maven-npm-parent</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <relativePath>../pom.xml</relativePath>
+  </parent>
+
+  <artifactId>maven-npm-child</artifactId>
+  <packaging>jar</packaging>
+
+  <properties>
+    <!-- Make the plugin run inside this module's directory (typical for frontend builds) -->
+    <frontend.workingDirectory>${project.basedir}</frontend.workingDirectory>
+  </properties>
+
+  <build>
+    <plugins>
+      <!--
+        IMPORTANT:
+        Put the plugin under <plugins> (not only pluginManagement), so Maven actually executes it.
+        The version + common configuration are inherited from the parent pluginManagement.
+      -->
+      <plugin>
+        <groupId>com.github.eirslett</groupId>
+        <artifactId>frontend-maven-plugin</artifactId>
+
+        <executions>
+          <!-- Add a new execution while inheriting plugin defaults from parent -->
+          <execution>
+            <id>npm-ci</id>
+            <goals>
+              <goal>npm</goal>
+            </goals>
+            <configuration>
+              <arguments>ci</arguments>
+            </configuration>
+          </execution>
+
+          <execution>
+            <id>npm-build</id>
+            <goals>
+              <goal>npm</goal>
+            </goals>
+            <configuration>
+              <arguments>run build</arguments>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+</project>

@@ -1,0 +1,9 @@
+{
+  "name": "maven-npm-child",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dummy package.json for frontend-maven-plugin demo",
+  "scripts": {
+    "build": "node -e \"console.log('dummy build ok')\""
+  }
+}
